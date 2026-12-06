@@ -1,0 +1,137 @@
+/* STARFALL — Deep Survey: dark cockpit UI, canvas-first layout. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #04060f;
+  color: #eef1f5;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+#wrap {
+  position: relative;
+  width: min(1280px, 100vw);
+  margin: 0 auto;
+  background: #04060f;
+}
+canvas#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #070a18;
+}
+.hidden { display: none !important; }
+
+/* --- HUD --- */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#hud-top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 10px 14px;
+  background: linear-gradient(rgba(4,6,16,0.85), rgba(4,6,16,0));
+}
+.hud-block { min-width: 110px; }
+.hud-label {
+  font-size: 10px; letter-spacing: 2px;
+  color: #9aa3b8; margin-bottom: 3px;
+}
+.bar {
+  width: 150px; height: 10px;
+  background: rgba(255,255,255,0.14);
+  border-radius: 5px; overflow: hidden;
+}
+.bar .fill { height: 100%; transition: width 0.15s linear; }
+.bar .fill.fuel { background: linear-gradient(90deg, #ffb35e, #ffd75e); }
+.bar .fill.hull { background: linear-gradient(90deg, #4da3ff, #7fe8d8); }
+.bar.low .fill { background: linear-gradient(90deg, #ff5b4d, #ff8a5e); animation: blink 0.6s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.45; } }
+.bar-text { font-size: 11px; color: #c9d1e0; margin-top: 2px; }
+.resources {
+  display: flex; gap: 14px; align-items: center;
+  font-size: 15px; padding-top: 12px; color: #ffd75e;
+}
+.resources b { color: #eef1f5; font-size: 17px; }
+.score-block #score { font-size: 24px; font-weight: 700; color: #ffd75e; line-height: 1; }
+#time { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hud-block.buttons { margin-left: auto; display: flex; gap: 6px; pointer-events: auto; }
+.hud-block.buttons button {
+  background: rgba(20,28,52,0.85); color: #eef1f5;
+  border: 1px solid #3a4a6e; border-radius: 6px;
+  padding: 6px 10px; font-size: 12px; cursor: pointer;
+}
+.hud-block.buttons button:hover { background: #2a3a5e; }
+
+#objective-bar {
+  display: flex; gap: 18px; align-items: center;
+  padding: 0 14px 8px;
+  font-size: 14px; color: #dfe6f2;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+#objective.done { color: #7fe87f; font-weight: 700; }
+#fuel-warn {
+  color: #ff8a5e; font-weight: 700;
+  animation: blink 0.5s steps(2) infinite;
+}
+
+#log-panel {
+  align-self: flex-start;
+  width: 380px; max-width: 60%;
+  margin: 0 0 10px 14px;
+  background: rgba(6,10,24,0.78);
+  border: 1px solid rgba(90,110,160,0.4);
+  border-radius: 8px;
+  padding: 8px 10px;
+  pointer-events: auto;
+}
+#log-panel.collapsed #log { display: none; }
+#log {
+  max-height: 132px; overflow-y: auto;
+  font-size: 12.5px; line-height: 1.55; color: #c9d1e0;
+}
+.log-line:last-child { color: #ffd75e; }
+
+/* --- Overlays --- */
+.overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(3,5,12,0.55);
+  pointer-events: auto;
+}
+.panel {
+  width: min(620px, 92%);
+  background: rgba(8,12,28,0.92);
+  border: 1px solid rgba(120,150,220,0.45);
+  border-radius: 14px;
+  padding: 28px 34px;
+  text-align: center;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.6);
+}
+.panel.small { width: min(480px, 92%); }
+.kicker { font-size: 11px; letter-spacing: 4px; color: #7fa8d8; }
+h1 {
+  margin: 6px 0 0; font-size: 64px; line-height: 1;
+  letter-spacing: 10px;
+  background: linear-gradient(180deg, #fff, #8fb8ff 60%, #5a7fd8);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+h2 { margin: 0 0 10px; font-size: 32px; letter-spacing: 2px; color: #ffd75e; }
+.subtitle { font-size: 20px; letter-spacing: 6px; color: #9aa3b8; margin: 6px 0 14px; }
+.tagline { font-size: 15px; line-height: 1.6; color: #dfe6f2; margin: 0 0 16px; }
+.controls { font-size: 13.5px; line-height: 1.9; color: #c9d1e0; margin-bottom: 18px; }
+.controls b { color: #ffd75e; }
+.big-btn {
+  background: linear-gradient(180deg, #ffd75e, #e8a33d);
+  color: #241a05; border: none; border-radius: 10px;
+  padding: 13px 34px; font-size: 18px; font-weight: 700;
+  cursor: pointer; letter-spacing: 1px;
+}
+.big-btn:hover { filter: brightness(1.08); }
+.best { margin-top: 14px; font-size: 13px; color: #9aa3b8; }
+.fine { margin-top: 14px; font-size: 12px; line-height: 1.6; color: #8a93a8; }
+.stats { font-size: 14px; color: #dfe6f2; }
