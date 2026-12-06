@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARFALL — Deep Survey</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div class="hud-block">
+        <div class="hud-label">FUEL</div>
+        <div class="bar" id="fuel-bar"><div class="fill fuel" id="fuel-fill"></div></div>
+        <div class="bar-text" id="fuel-text">100 / 100</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">HULL</div>
+        <div class="bar" id="hull-bar"><div class="fill hull" id="hull-fill"></div></div>
+        <div class="bar-text" id="hull-text">100 / 100</div>
+      </div>
+      <div class="hud-block resources">
+        <span title="Ferrite">⬡ <b id="res-ferrite">0</b></span>
+        <span title="Xenoflora">✿ <b id="res-xeno">0</b></span>
+        <span title="Data cores">▣ <b id="res-data">0</b></span>
+      </div>
+      <div class="hud-block score-block">
+        <div class="hud-label">SCORE</div>
+        <div id="score">0</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">TIME</div>
+        <div id="time">00:00</div>
+      </div>
+      <div class="hud-block buttons">
+        <button id="pause-btn" type="button">⏸ Pause</button>
+        <button id="mute-btn" type="button">🔊 Sound on</button>
+        <button id="log-btn" type="button">📜 Log</button>
+      </div>
+    </div>
+    <div id="objective-bar">
+      <span id="objective">Survey 0/5 planets · Probe missing</span>
+      <span id="fuel-warn" hidden></span>
+    </div>
+    <div id="log-panel">
+      <div id="log"></div>
+    </div>
+  </div>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <div class="kicker">MAKE.FUN · SPACE EXPLORATION</div>
+      <h1>STARFALL</h1>
+      <div class="subtitle">— Deep Survey —</div>
+      <p class="tagline">Five uncharted worlds. One lost probe. A skiff with a full tank
+        and a long way home. Chart the Kestrel Reach, bring the Wayfinder home.</p>
+      <div class="controls">
+        <div><b>↑ / W / Space</b> thrust &nbsp;·&nbsp; <b>← → / A D</b> steer / drive rover</div>
+        <div><b>↓ / S</b> brake &nbsp;·&nbsp; <b>E</b> land / lift off &nbsp;·&nbsp; <b>Click a planet</b> set course</div>
+        <div><b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>L</b> log &nbsp;·&nbsp; <b>R</b> restart</div>
+      </div>
+      <button class="big-btn" id="start-btn" type="button">▶ &nbsp;Begin Survey</button>
+      <div id="best-score" class="best"></div>
+      <div class="fine">Dock at the home station to refuel and repair. Land slow, drive
+        careful — rock spires wreck rovers. Survey all 5 planets and recover the probe to win.</div>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel small">
+      <h2>Paused</h2>
+      <p>The Reach waits. Press <b>P</b> or click below to keep flying.</p>
+      <button class="big-btn" id="resume-btn" type="button">▶ &nbsp;Resume</button>
+    </div>
+  </div>
+
+  <div id="over-screen" class="overlay hidden">
+    <div class="panel small">
+      <h2>Mission Lost</h2>
+      <p id="over-reason"></p>
+      <p id="over-stats" class="stats"></p>
+      <button class="big-btn" id="retry-btn" type="button">↻ &nbsp;Fly Again</button>
+      <div class="fine">Press <b>R</b> or Enter to restart.</div>
+    </div>
+  </div>
+
+  <div id="complete-screen" class="overlay hidden">
+    <div class="panel small">
+      <h2>Survey Complete ★</h2>
+      <p>The Kestrel Reach is charted and the Wayfinder probe is home.
+        The Guild will be reading your log for years.</p>
+      <p id="complete-stats" class="stats"></p>
+      <button class="big-btn" id="again-btn" type="button">↻ &nbsp;Survey Again</button>
+      <div class="fine">Press <b>R</b> or Enter to fly another seed.</div>
+    </div>
+  </div>
+</div>
+<script>
+  // Overlay buttons call into the module via custom events (module scripts
+  // are deferred; these listeners attach first and dispatch after load).
+  document.getElementById('start-btn').addEventListener('click', () => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter' }));
+  });
+  document.getElementById('resume-btn').addEventListener('click', () => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyP' }));
+  });
+  document.getElementById('retry-btn').addEventListener('click', () => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyR' }));
+  });
+  document.getElementById('again-btn').addEventListener('click', () => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyR' }));
+  });
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
